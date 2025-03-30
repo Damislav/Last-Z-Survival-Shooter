@@ -39,9 +39,11 @@ public class AmmoManager : MonoBehaviour
     }
 
 
-    public static Transform SpawnAmmo(Vector3 Position, Quaternion Rotation)
+    public Transform SpawnAmmo(Vector3 Position, Quaternion Rotation)
     {
+
         Transform SpawnedAmmo = AmmoManagerSingleton.AmmoQueue.Dequeue();
+
         SpawnedAmmo.gameObject.SetActive(true);
         SpawnedAmmo.position = Position;
         SpawnedAmmo.rotation = Rotation;

@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 7524348270879187051}
   - component: {fileID: 7093506642539434219}
   - component: {fileID: 7954955420100976401}
-  - component: {fileID: -5667588479988028888}
   m_Layer: 0
   m_Name: EnemyVfx
   m_TagString: Untagged
@@ -121,7 +120,7 @@ ParticleSystem:
   serializedVersion: 8
   lengthInSec: 0.5
   simulationSpeed: 1
-  stopAction: 0
+  stopAction: 2
   cullingMode: 0
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
@@ -4834,16 +4833,3 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
---- !u!114 &-5667588479988028888
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5713421039287274058}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62101ee7a60c36c419195557b58788e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  destroyAfterTime: 1

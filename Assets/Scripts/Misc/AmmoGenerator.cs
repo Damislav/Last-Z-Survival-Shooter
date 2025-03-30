@@ -3,13 +3,12 @@ using UnityEngine;
 public class AmmoGenerator : MonoBehaviour
 {
 
-
-    private void Update()
+    public void Update()
     {
         if (Input.GetButtonDown("Fire1"))
         {
-
-            AmmoManager.SpawnAmmo(transform.position, transform.rotation);
+            AmmoManager.AmmoManagerSingleton.SpawnAmmo(transform.position, transform.rotation);
         }
     }
 }
+

@@ -46,7 +46,6 @@ GameObject:
   - component: {fileID: 4491948363934986562}
   - component: {fileID: -91020441040440641}
   - component: {fileID: 6240870215971977343}
-  - component: {fileID: -8409782719898533326}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -206,16 +205,3 @@ MonoBehaviour:
   projectileSpeed: 35
   isShooting: 1
   nextShotTime: 0
---- !u!114 &-8409782719898533326
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8170123728241028412}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62101ee7a60c36c419195557b58788e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  destroyAfterTime: 8

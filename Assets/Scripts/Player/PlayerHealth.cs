@@ -8,6 +8,8 @@ public class PlayerHealth : MonoBehaviour
 
     private float maxPlayerHealth = 100f;
 
+    private bool isDead = false;
+
     private void Start()
     {
         CurrentHealth = maxPlayerHealth;
@@ -15,10 +17,13 @@ public class PlayerHealth : MonoBehaviour
 
     public void DamagePlayer(float amount)
     {
+        if (isDead) return;
+
         CurrentHealth -= amount;
         if (CurrentHealth <= 0)
         {
             // Trigger death (e.g., animations, sounds, etc.)
+            isDead = true;
             HandleDeath();
         }
     }

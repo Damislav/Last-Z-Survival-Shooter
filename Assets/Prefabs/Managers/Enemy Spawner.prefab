@@ -103,6 +103,7 @@ GameObject:
   m_Component:
   - component: {fileID: 729162567451028148}
   - component: {fileID: 9162848065732188324}
+  - component: {fileID: 5939204688980818354}
   m_Layer: 0
   m_Name: Enemy Spawner
   m_TagString: Untagged
@@ -143,6 +144,33 @@ MonoBehaviour:
   enemyPrefabs:
   - {fileID: 1538905600380478054, guid: 793945c23f1a64a4a96370f329bdc1d6, type: 3}
   - {fileID: 1538905600380478054, guid: 793945c23f1a64a4a96370f329bdc1d6, type: 3}
+  - {fileID: 1538905600380478054, guid: 793945c23f1a64a4a96370f329bdc1d6, type: 3}
   spawnInterval: 2
   shouldSpawnEnemies: 1
   spawnTimer: 0
+  enemyNames:
+  - Commoner
+  - Enemy
+  spawnPoints:
+  - {fileID: 522526124475340873}
+  - {fileID: 7775010369487444761}
+  - {fileID: 2845736505008672355}
+--- !u!114 &5939204688980818354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7146807861290057251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eec99a53cae6de14ba27690d456b0546, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyTypes:
+  - name: Commoner
+    enemyPrefab: {fileID: 7620173074746978199, guid: 793945c23f1a64a4a96370f329bdc1d6, type: 3}
+    poolSize: 20
+  - name: Enemy
+    enemyPrefab: {fileID: 8170123728241028412, guid: 873e0cadd199a2c489695fd6ed131820, type: 3}
+    poolSize: 20

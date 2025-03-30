@@ -19,7 +19,7 @@ public class BoostSpawner : MonoBehaviour
 
     void Start()
     {
-        groundTransform = GameObject.Find("Ground").transform;
+        groundTransform = UnityEngine.GameObject.Find("Ground").transform;
 
         (leftSide, rightSide) = CalculateGroundWidthThenSplit();
 
@@ -40,7 +40,6 @@ public class BoostSpawner : MonoBehaviour
 
     public void SpawnBoost()
     {
-
         (leftSide, rightSide) = CalculateGroundWidthThenSplit();
 
         if (boosts.Count == 0)

@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    [SerializeField] public GameObject projectileVfx;
+    [SerializeField] public UnityEngine.GameObject projectileVfx;
 
-    [SerializeField] private float timeToDie = 5f;
     [SerializeField] private float projectileSpeed = 10f;
 
     private float damage; // Damage is now set dynamically
+
     [SerializeField] private float timeToLive = 0f;
 
     [SerializeField] public bool IsPlayer;
@@ -26,13 +26,6 @@ public class Projectile : MonoBehaviour
         else
         {
             transform.position += Vector3.back * projectileSpeed * Time.deltaTime;
-        }
-
-
-        // Destroy when time exceeds timeToDie
-        if (timeToLive >= timeToDie)
-        {
-            Destroy(gameObject);
         }
 
     }
@@ -72,10 +65,11 @@ public class Projectile : MonoBehaviour
     {
         if (projectileVfx)
         {
-            GameObject vfxInstance = Instantiate(projectileVfx, transform.position, Quaternion.identity);
+            UnityEngine.GameObject vfxInstance = Instantiate(projectileVfx, transform.position, Quaternion.identity);
             Destroy(vfxInstance, 2f);
         }
-        Destroy(gameObject);
+        Die();
+
     }
 
     //change projectile speed from enemy attack script
@@ -83,4 +77,11 @@ public class Projectile : MonoBehaviour
     {
         this.projectileSpeed = projectileSpeed;
     }
+
+    private void Die()
+    {
+        CancelInvoke();
+        gameObject.SetActive(false);
+    }
+
 }

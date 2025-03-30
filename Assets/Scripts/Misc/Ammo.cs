@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Ammo : MonoBehaviour
 {
-    public float lifeTime = 2f;
+    public float lifeTime = 4f;
 
 
     void OnEnable()

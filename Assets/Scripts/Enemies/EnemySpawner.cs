@@ -14,6 +14,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private bool shouldSpawnEnemies; // Set to true to start spawning
     [SerializeField] private float spawnTimer = 0f;
 
+
+
     private void Update()
     {
         if (shouldSpawnEnemies)
@@ -33,23 +35,19 @@ public class EnemySpawner : MonoBehaviour
         {
             Enemy randomEnemy = enemyPrefabs[Random.Range(0, enemyPrefabs.Count)];
 
-            Renderer transformRenderer = GameObject.Find("Ground").GetComponent<Renderer>();
+            Renderer transformRenderer = UnityEngine.GameObject.Find("Ground").GetComponent<Renderer>();
             float zEndDepth = transformRenderer.bounds.max.z;
 
             Vector3 spawnPosition = new Vector3(Random.Range(leftEndLimit, rightEndLimit), 0, zEndDepth);
 
-            // Debug.Log(spawnPosition);
+            //         // Debug.Log(spawnPosition);
             Instantiate(randomEnemy, spawnPosition, randomEnemy.transform.rotation);
         }
     }
+
+
     public void StopSpawnEnemy()
     {
         shouldSpawnEnemies = false;
-    }
-
-
-    public void CheckIfHaveSpace()
-    {
-
     }
 }

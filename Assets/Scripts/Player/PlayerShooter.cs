@@ -52,10 +52,15 @@ public class PlayerShooter : MonoBehaviour
         {
 
             // Instantiate projectile at firePoint
-            Projectile newProjectile = Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);
+            // Projectile newProjectile = Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);
+
+            Transform spawnedTransform = AmmoManager.AmmoManagerSingleton.SpawnAmmo(transform.position, projectilePrefab.transform.rotation);
+            Projectile newProjectile = spawnedTransform.GetComponent<Projectile>();
+
             newProjectile.IsPlayer = true;
             newProjectile.SetDamage(currentProjectileDamage); // Assign damage
             newProjectile.SetSpeed(currentProjectileSpeed);
+
         }
     }
 

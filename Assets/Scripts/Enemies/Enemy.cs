@@ -14,7 +14,10 @@ public class Enemy : MonoBehaviour
 
     private void Start()
     {
+
         enemyHealth = maxEnemyHealth;
+
+
     }
 
     private void Update()
@@ -42,8 +45,8 @@ public class Enemy : MonoBehaviour
         if (enemyHealth <= 0)
         {
             Instantiate(enemyDeathVfx, transform.position, transform.rotation);
-            // Instantiate()
             Destroy(this.gameObject);
+
         }
     }
 
