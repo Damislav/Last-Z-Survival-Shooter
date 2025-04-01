@@ -666,7 +666,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8596364065563829084, guid: c59fd97198d85024bb4d1fcda7950e3b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.27
+      value: -4.94
       objectReference: {fileID: 0}
     - target: {fileID: 8596364065563829084, guid: c59fd97198d85024bb4d1fcda7950e3b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -817,14 +817,6 @@ PrefabInstance:
     - target: {fileID: 7146807861290057251, guid: 46c01796479b14b42ba267cda8e8e503, type: 3}
       propertyPath: m_Name
       value: Enemy Spawner
-      objectReference: {fileID: 0}
-    - target: {fileID: 9162848065732188324, guid: 46c01796479b14b42ba267cda8e8e503, type: 3}
-      propertyPath: 'enemyNames.Array.data[0]'
-      value: Commoner
-      objectReference: {fileID: 0}
-    - target: {fileID: 9162848065732188324, guid: 46c01796479b14b42ba267cda8e8e503, type: 3}
-      propertyPath: 'enemyNames.Array.data[1]'
-      value: Enemy
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

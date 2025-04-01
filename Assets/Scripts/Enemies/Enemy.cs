@@ -14,15 +14,18 @@ public class Enemy : MonoBehaviour
 
     private void Start()
     {
-
         enemyHealth = maxEnemyHealth;
-
 
     }
 
     private void Update()
     {
+        if (transform.position.z < -35f) // Adjust based on your game logic
+        {
+            Deactivate();
+        }
         EnemyMoveForward();
+
     }
 
     private void EnemyMoveForward()
@@ -45,9 +48,26 @@ public class Enemy : MonoBehaviour
         if (enemyHealth <= 0)
         {
             Instantiate(enemyDeathVfx, transform.position, transform.rotation);
-            Destroy(this.gameObject);
+            // Destroy(this.gameObject);¸
+            Deactivate();
 
         }
+    }
+
+    [Obsolete]
+    private void OnDisable()
+    {
+        // Recycle the enemy when it is deactivated
+
+        EnemySpawner.EnemySpawnerInstance?.RecycleEnemy(this); ;
+
+    }
+
+
+    public void Deactivate()
+    {
+        // Deactivate the enemy (e.g., after being defeated)
+        gameObject.SetActive(false);
     }
 
 }
