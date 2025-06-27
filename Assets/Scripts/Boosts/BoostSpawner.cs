@@ -22,7 +22,6 @@ public class BoostSpawner : MonoBehaviour
         groundTransform = UnityEngine.GameObject.Find("Ground").transform;
 
         (leftSide, rightSide) = CalculateGroundWidthThenSplit();
-
     }
 
     private void Update()
@@ -71,7 +70,6 @@ public class BoostSpawner : MonoBehaviour
             Debug.LogError("No Renderer found on Ground!");
             return (Vector3.zero, Vector3.zero);
         }
-
 
         Vector3 groundCenter = groundRenderer.bounds.center; // Center position
         float groundWidth = groundRenderer.bounds.size.x; // Total width of the ground

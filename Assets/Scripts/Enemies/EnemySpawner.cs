@@ -19,7 +19,6 @@ public class EnemySpawner : MonoBehaviour
 
     private Dictionary<Enemy, Queue<Enemy>> enemyPools = new Dictionary<Enemy, Queue<Enemy>>(); // Pool for each enemy type
 
-
     private void Awake()
     {
         if (EnemySpawnerInstance == null)
@@ -36,7 +35,6 @@ public class EnemySpawner : MonoBehaviour
     {
         InitializePools();
     }
-
 
     private void Update()
     {
@@ -65,7 +63,7 @@ public class EnemySpawner : MonoBehaviour
     //         //         // Debug.Log(spawnPosition);
     //         Instantiate(randomEnemy, spawnPosition, randomEnemy.transform.rotation);
     //     }
-    // }¸
+    // }
 
     private void InitializePools()
     {

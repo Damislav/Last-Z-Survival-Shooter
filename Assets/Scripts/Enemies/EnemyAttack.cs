@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class EnemyAttack : MonoBehaviour
 {
-    LayerMask player;
     [SerializeField] private Projectile projectilePrefab;
     [SerializeField] private Transform spawnPoint;
 
@@ -52,9 +51,7 @@ public class EnemyAttack : MonoBehaviour
             newProjectile.IsPlayer = false;
             newProjectile.SetDamage(projectileDamage);
             newProjectile.SetSpeed(projectileSpeed);
-
         }
     }
-
 
 }

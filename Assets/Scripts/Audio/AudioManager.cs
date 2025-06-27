@@ -1,19 +1,23 @@
+using System;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
     [SerializeField] AudioSource audioSource;
 
-    [SerializeField] private AudioClip gunFire;
+    [SerializeField] private AudioClip playerShoot;
+    [SerializeField] private AudioClip enemyShoot;
+
 
     void Awake()
     {
         audioSource = GetComponent<AudioSource>();
     }
 
-    public void Play()
+    public void ShotFired(AudioClip gunSound)
     {
-        audioSource.PlayOneShot(gunFire);
+        audioSource.PlayOneShot(gunSound);
     }
 }

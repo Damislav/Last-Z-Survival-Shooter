@@ -6,7 +6,6 @@ public class Ammo : MonoBehaviour
 {
     public float lifeTime = 4f;
 
-
     void OnEnable()
     {
         CancelInvoke();

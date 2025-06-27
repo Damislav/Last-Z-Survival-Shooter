@@ -1,19 +1,27 @@
 using System;
 using UnityEngine;
 
+[RequireComponent(typeof(Animator))]
 public class PlayerController : MonoBehaviour
 {
     public static PlayerController Instance;
 
-    public static Action<float, float> onChangePlayerSpeed;
+    [SerializeField] private Animator animator;
 
+    public static Action<float, float> onChangePlayerSpeed;
     public static Action<float, float, float> onBoostActivated;
+
     [SerializeField] private float normalMovementSpeed = 15f;
     [SerializeField] private float movementSpeed;
 
-
     private float rightEnd = 6.30f;
     private float leftEnd = -6.30f;
+
+    [Header("Player Animation")]
+    private Vector3 moveDirection;
+    [SerializeField] private float forwardSpeed = 5f;
+    [SerializeField] private float sideSpeed = 5f;
+    [SerializeField] private float maxSideDistance = 3f;
 
     private void Awake()
     {
@@ -33,12 +41,12 @@ public class PlayerController : MonoBehaviour
         onChangePlayerSpeed += OnChangePlayerSpeed;
     }
 
-
     void Update()
     {
         HandleTouchInput();
         HandleKeyboardInput();
         ClampPosition();
+
     }
 
     private void HandleTouchInput()
@@ -56,8 +64,13 @@ public class PlayerController : MonoBehaviour
 
     private void HandleKeyboardInput()
     {
-        float moveInput = Input.GetAxis("Horizontal"); // -1 (left) to 1 (right)
-        transform.position += new Vector3(moveInput, 0, 0) * movementSpeed * Time.deltaTime;
+        float horizontalInput = Input.GetAxis("Horizontal"); // A/D or Left/Right Arrow
+        Vector3 targetPosition = transform.position + Vector3.right * horizontalInput * sideSpeed * Time.deltaTime;
+        transform.position += new Vector3(horizontalInput, 0, 0) * movementSpeed * Time.deltaTime;
+
+        transform.position = targetPosition;
+        // Set animation parameter
+        animator.SetFloat("MoveX", horizontalInput);
     }
 
     private void ClampPosition()
@@ -72,9 +85,6 @@ public class PlayerController : MonoBehaviour
         Invoke(nameof(ResetSpeed), duration);
     }
 
-
-
-
     // Reset to Normal Speed
     private void ResetSpeed()
     {
@@ -85,4 +95,6 @@ public class PlayerController : MonoBehaviour
     {
         onChangePlayerSpeed -= OnChangePlayerSpeed;
     }
+
+
 }

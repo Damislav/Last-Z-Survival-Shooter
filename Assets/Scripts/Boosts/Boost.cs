@@ -9,7 +9,6 @@ public class Boost : MonoBehaviour
 
     [SerializeField] private BoostType boostType; // ✅ Will appear in 
 
-
     [Header("Boost Player Stats")]
     [Space]
     [SerializeField] private float boostPlayerSpeed = 5f;
@@ -29,8 +28,8 @@ public class Boost : MonoBehaviour
     [Space]
     [SerializeField] HealthUI healthUI;
 
-
-
+    [Header("VFX")]
+    [SerializeField] private GameObject deathVFX;
 
     void Awake()
     {
@@ -59,8 +58,11 @@ public class Boost : MonoBehaviour
         if (boostHealth <= 0)
         {
             Destroy(this.gameObject);
+            //#### instantiate death vfx // pooling later to implm
+            Instantiate(deathVFX);
         }
     }
+
 
     void OnTriggerEnter(Collider other)
     {
@@ -127,7 +129,6 @@ public class Boost : MonoBehaviour
         healthUI.UpdateText(boostHealth);
         Destroy(gameObject); // Destroy Boost if health reaches zero
     }
-
 
     public void StrengthBoost()
     {

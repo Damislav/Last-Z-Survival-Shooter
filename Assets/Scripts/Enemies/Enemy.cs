@@ -15,7 +15,6 @@ public class Enemy : MonoBehaviour
     private void Start()
     {
         enemyHealth = maxEnemyHealth;
-
     }
 
     private void Update()
@@ -25,7 +24,6 @@ public class Enemy : MonoBehaviour
             Deactivate();
         }
         EnemyMoveForward();
-
     }
 
     private void EnemyMoveForward()
@@ -62,7 +60,6 @@ public class Enemy : MonoBehaviour
         EnemySpawner.EnemySpawnerInstance?.RecycleEnemy(this); ;
 
     }
-
 
     public void Deactivate()
     {

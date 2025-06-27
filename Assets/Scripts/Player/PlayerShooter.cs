@@ -6,9 +6,11 @@ public class PlayerShooter : MonoBehaviour
     public static Action<float, float> onShootSpeedChanged;
     public static Action<float, float> onShootProjectileChanged;
     public static Action<float, float> onShootProjectileDamageChanged;
+    public static Action onShotFired;
 
     [SerializeField] private Projectile projectilePrefab;
-
+    [SerializeField] private Transform weaponVFX;
+    [SerializeField] private Transform firePoint;
     [Header("Defaults")]
     [SerializeField] private float defaultShotsPerSecond = 2f; // Corrected fire rate
     [SerializeField] private float defaultProjectileDamage = 10f; // Default player damage
@@ -22,6 +24,9 @@ public class PlayerShooter : MonoBehaviour
 
     private float nextShotTime = 0f;
 
+
+    [SerializeField] private AudioClip gunShot;
+
     private void Start()
     {
         currentShotsPerSecond = defaultShotsPerSecond;
@@ -32,7 +37,9 @@ public class PlayerShooter : MonoBehaviour
         onShootSpeedChanged += OnShootSpeedChanged;
         onShootProjectileChanged += OnShootProjectile;
         onShootProjectileDamageChanged += OnShootProjectileDamageChanged;
+        onShotFired += OnShotFired;
     }
+
 
     private void Update()
     {
@@ -52,11 +59,12 @@ public class PlayerShooter : MonoBehaviour
         {
 
             // Instantiate projectile at firePoint
-            // Projectile newProjectile = Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);
+            // Projectile newProjectile = Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);       
 
-            Transform spawnedTransform = AmmoManager.AmmoManagerSingleton.SpawnAmmo(transform.position, projectilePrefab.transform.rotation);
+            Transform spawnedTransform = AmmoManager.AmmoManagerSingleton.SpawnAmmo(firePoint.position, projectilePrefab.transform.rotation);
             Projectile newProjectile = spawnedTransform.GetComponent<Projectile>();
 
+            weaponVFX.GetComponent<ParticleSystem>().Play();
             newProjectile.IsPlayer = true;
             newProjectile.SetDamage(currentProjectileDamage); // Assign damage
             newProjectile.SetSpeed(currentProjectileSpeed);
@@ -80,6 +88,11 @@ public class PlayerShooter : MonoBehaviour
     {
         currentProjectileDamage *= damageMultiplier;
         Invoke(nameof(ResetProjectileDamage), duration);
+    }
+
+    private void OnShotFired()
+    {
+        AudioManager.Instance.ShotFired(gunShot);
     }
 
     private void ResetProjectileSpeed()
