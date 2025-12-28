@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    [SerializeField] public UnityEngine.GameObject projectileVfx;
 
     [SerializeField] private float projectileSpeed = 10f;
 
@@ -12,6 +11,8 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float timeToLive = 0f;
 
     [SerializeField] public bool IsPlayer;
+
+
 
     void Update()
     {
@@ -27,7 +28,6 @@ public class Projectile : MonoBehaviour
         {
             transform.position += Vector3.back * projectileSpeed * Time.deltaTime;
         }
-
     }
 
     public void SetDamage(float newDamage)
@@ -45,8 +45,8 @@ public class Projectile : MonoBehaviour
         if (other.CompareTag("Boost"))
         {
             other.GetComponent<Boost>()?.DamageBoost(damage);
-            HandleHit();
 
+            HandleHit();
         }
         if (other.CompareTag("Enemy"))
         {
@@ -56,20 +56,11 @@ public class Projectile : MonoBehaviour
         }
     }
 
-    public void SpawnProjectileVfx()
-    {
-        Instantiate(projectileVfx, transform.position, Quaternion.identity);
-    }
+
 
     private void HandleHit()
     {
-        if (projectileVfx)
-        {
-            UnityEngine.GameObject vfxInstance = Instantiate(projectileVfx, transform.position, Quaternion.identity);
-            Destroy(vfxInstance, 2f);
-        }
         Die();
-
     }
 
     //change projectile speed from enemy attack script

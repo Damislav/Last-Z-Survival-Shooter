@@ -566,7 +566,7 @@ MonoBehaviour:
   movementSpeed: 10
   enemyHealth: 0
   maxEnemyHealth: 20
-  enemyDeathVfx: {fileID: 5713421039287274058, guid: 412fa44e3ecdd42459ac9b9ae9656d8a, type: 3}
+  enemyHitVfx: {fileID: 1329845292236604, guid: 9bba9cf244c53c5439505dfc96fdd11c, type: 3}
 --- !u!114 &5490483801470394011
 MonoBehaviour:
   m_ObjectHideFlags: 0

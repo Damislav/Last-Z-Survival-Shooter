@@ -9,7 +9,7 @@ public class PlayerShooter : MonoBehaviour
     public static Action onShotFired;
 
     [SerializeField] private Projectile projectilePrefab;
-    [SerializeField] private Transform weaponVFX;
+    [SerializeField] private Transform weaponMuzzleVFX;
     [SerializeField] private Transform firePoint;
     [Header("Defaults")]
     [SerializeField] private float defaultShotsPerSecond = 2f; // Corrected fire rate
@@ -23,7 +23,6 @@ public class PlayerShooter : MonoBehaviour
     [SerializeField] private float currentProjectileSpeed;
 
     private float nextShotTime = 0f;
-
 
     [SerializeField] private AudioClip gunShot;
 
@@ -39,7 +38,6 @@ public class PlayerShooter : MonoBehaviour
         onShootProjectileDamageChanged += OnShootProjectileDamageChanged;
         onShotFired += OnShotFired;
     }
-
 
     private void Update()
     {
@@ -57,14 +55,13 @@ public class PlayerShooter : MonoBehaviour
     {
         if (projectilePrefab != null)
         {
-
             // Instantiate projectile at firePoint
             // Projectile newProjectile = Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);       
 
             Transform spawnedTransform = AmmoManager.AmmoManagerSingleton.SpawnAmmo(firePoint.position, projectilePrefab.transform.rotation);
             Projectile newProjectile = spawnedTransform.GetComponent<Projectile>();
 
-            weaponVFX.GetComponent<ParticleSystem>().Play();
+            weaponMuzzleVFX.GetComponent<ParticleSystem>().Play();
             newProjectile.IsPlayer = true;
             newProjectile.SetDamage(currentProjectileDamage); // Assign damage
             newProjectile.SetSpeed(currentProjectileSpeed);

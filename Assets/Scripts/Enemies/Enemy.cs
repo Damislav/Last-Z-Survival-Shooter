@@ -10,7 +10,8 @@ public class Enemy : MonoBehaviour
 
     private float standingPlayerDamage = 10f;
 
-    [SerializeField] private GameObject enemyDeathVfx;
+    //##TODO [SerializeField] private GameObject enemyDeathVfx;
+    [SerializeField] private GameObject enemyHitVfx;
 
     private void Start()
     {
@@ -45,11 +46,14 @@ public class Enemy : MonoBehaviour
         enemyHealth -= projectileDamage;
         if (enemyHealth <= 0)
         {
-            Instantiate(enemyDeathVfx, transform.position, transform.rotation);
+            //##TODO     Instantiate(enemyDeathVfx, transform.position, transform.rotation);
             // Destroy(this.gameObject);¸
             Deactivate();
-
         }
+
+        GameObject vfxGO = Instantiate(enemyHitVfx, transform.position, Quaternion.identity);
+        Destroy(vfxGO, 2f);
+
     }
 
     [Obsolete]

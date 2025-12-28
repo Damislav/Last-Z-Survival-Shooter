@@ -125,7 +125,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   projectileVfx: {fileID: 5713421039287274058, guid: dccafd04fdfe01443bb8d56229197c84, type: 3}
-  timeToDie: 5
   projectileSpeed: 10
   timeToLive: 0
   IsPlayer: 0

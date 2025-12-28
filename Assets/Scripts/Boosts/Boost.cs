@@ -16,7 +16,6 @@ public class Boost : MonoBehaviour
     [SerializeField] private float boostPlayerShotsPerSecond = 5f;
     [SerializeField] private float boostPlayerShootDamage;
 
-
     [Header("Boost own stats")]
     [Space]
     [SerializeField] private float boostSpeed = 5f;
@@ -30,6 +29,7 @@ public class Boost : MonoBehaviour
 
     [Header("VFX")]
     [SerializeField] private GameObject deathVFX;
+    [SerializeField] private GameObject hitVFX;
 
     void Awake()
     {
@@ -66,6 +66,7 @@ public class Boost : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        //this only happens if player enters boost
         // Checking if the other object is tagged as "Player"
         if (other.CompareTag("Player"))
         {
@@ -95,6 +96,10 @@ public class Boost : MonoBehaviour
         //update ui
         healthUI.UpdateText(boostHealth);
 
+        //hit vfx
+        GameObject vfxGO = Instantiate(hitVFX, transform.position, Quaternion.identity);
+        Destroy(vfxGO, 1f);
+
         //if boost health is less or equal to 0
         if (boostHealth <= 0)
         {
@@ -113,6 +118,10 @@ public class Boost : MonoBehaviour
                     Debug.Log($"Generic boost destroyed");
                     healthUI.UpdateText(boostHealth);
                     Destroy(gameObject); // Destroy Boost if health reaches zero
+              
+                    GameObject deathVFXGo = Instantiate(deathVFX, transform.position, Quaternion.identity);    
+                    Destroy(deathVFXGo, 1f);
+
                     break;
             }
         }
