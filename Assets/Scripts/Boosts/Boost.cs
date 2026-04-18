@@ -4,9 +4,13 @@ using UnityEngine;
 
 public class Boost : MonoBehaviour
 {
-    [SerializeField]
-    public enum BoostType { None, Speed, Strength, }
+    
+    public enum BoostType {
+          None,
+          Speed,
+          Strength, }
 
+    
     [SerializeField] private BoostType boostType; // ✅ Will appear in 
 
     [Header("Boost Player Stats")]
@@ -43,7 +47,8 @@ public class Boost : MonoBehaviour
     }
 
     private void Update()
-    {
+    {       
+
         BoostLifeHealth();
         MoveForward();
     }
@@ -57,6 +62,7 @@ public class Boost : MonoBehaviour
     {
         if (boostHealth <= 0)
         {
+            
             Destroy(this.gameObject);
             //#### instantiate death vfx // pooling later to implm
             Instantiate(deathVFX);

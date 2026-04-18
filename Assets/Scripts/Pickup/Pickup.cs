@@ -1,14 +1,17 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Pickup : MonoBehaviour
 {
+    public static Action<PickupType> onPickupCollected;
 
     public enum PickupType
     {
-        Pistol,
-        Shotgun,
-        Rifle,
-        Health,
+        Pistol = 0,
+        Rifle = 1,
+        Shotgun = 2,
+        Health = 3,
     }
 
     public PickupType pickupType;
@@ -31,11 +34,12 @@ public class Pickup : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            // Add the pickup logic here, e.g., increase score, health, etc.
             Debug.Log("Pickup collected!");
+            onPickupCollected?.Invoke(pickupType);
 
-            // Optionally destroy the pickup after collection
-            Destroy(gameObject);
+            PickUpBy(other.gameObject); // Calls HandleVFX and cleans up
+
+
         }
     }
 
@@ -50,4 +54,8 @@ public class Pickup : MonoBehaviour
         // ¸GetComponent<PickupVFX>().PlayVFX();
         Destroy(this.gameObject);
     }
+
+
+
+
 }

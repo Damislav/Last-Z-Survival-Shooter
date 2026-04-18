@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerShooter : MonoBehaviour
@@ -8,9 +9,17 @@ public class PlayerShooter : MonoBehaviour
     public static Action<float, float> onShootProjectileDamageChanged;
     public static Action onShotFired;
 
+    [Header("Weapons")]
+
+    [SerializeField] private List<GameObject> weapons; // List of weapons
+    [SerializeField] private int currentWeaponIndex = 0; // Index of the currently equipped weapon
+    [SerializeField] private Weapon currentWeapon;
+
+
     [SerializeField] private Projectile projectilePrefab;
     [SerializeField] private Transform weaponMuzzleVFX;
     [SerializeField] private Transform firePoint;
+
     [Header("Defaults")]
     [SerializeField] private float defaultShotsPerSecond = 2f; // Corrected fire rate
     [SerializeField] private float defaultProjectileDamage = 10f; // Default player damage
@@ -24,7 +33,20 @@ public class PlayerShooter : MonoBehaviour
 
     private float nextShotTime = 0f;
 
-    [SerializeField] private AudioClip gunShot;
+    private void Awake()
+    {
+        //reset all weapons to inactive state
+        weapons.ForEach(weapon => weapon.SetActive(false));
+
+
+
+        // Activate the current weapon based on the index
+        currentWeapon = weapons[currentWeaponIndex].GetComponent<Weapon>();
+        currentWeapon.gameObject.SetActive(true);
+        PlayerAnimationController.Instance.ResetAnimationBools();
+        PlayerAnimationController.Instance.animator.SetBool(currentWeapon.name, true);
+
+    }
 
     private void Start()
     {
@@ -37,6 +59,34 @@ public class PlayerShooter : MonoBehaviour
         onShootProjectileChanged += OnShootProjectile;
         onShootProjectileDamageChanged += OnShootProjectileDamageChanged;
         onShotFired += OnShotFired;
+
+        Pickup.onPickupCollected += HandlePickupCollected;
+    }
+
+    private void HandlePickupCollected(Pickup.PickupType pickupType)
+    {
+        switch (pickupType)
+        {
+            case Pickup.PickupType.Pistol:
+                SwitchWeapon((int)Pickup.PickupType.Pistol);
+                // Debug.Log($"Collected {pickupType} pickup.");
+                break;
+            case Pickup.PickupType.Shotgun:
+                SwitchWeapon((int)Pickup.PickupType.Shotgun);
+                // Debug.Log($"Collected {pickupType} pickup.");
+                break;
+            case Pickup.PickupType.Rifle:
+                SwitchWeapon((int)Pickup.PickupType.Rifle);
+                // Debug.Log($"Collected {pickupType} pickup.");
+                break;
+            case Pickup.PickupType.Health:
+                // Handle health pickup logic
+                // Debug.Log($"Collected {pickupType} pickup.");
+                break;
+            default:
+                Debug.LogWarning("Unknown pickup type!");
+                break;
+        }
     }
 
     private void Update()
@@ -89,7 +139,7 @@ public class PlayerShooter : MonoBehaviour
 
     private void OnShotFired()
     {
-        AudioManager.Instance.ShotFired(gunShot);
+        // AudioManager.Instance.ShotFired(gunShot);
     }
 
     private void ResetProjectileSpeed()
@@ -107,11 +157,32 @@ public class PlayerShooter : MonoBehaviour
         currentProjectileDamage = defaultProjectileDamage;
     }
 
+    private void SwitchWeapon(int index)
+    {
+
+
+        weapons.ForEach(weapon => weapon.SetActive(false));
+        currentWeaponIndex = index;
+        currentWeapon = weapons[index].GetComponent<Weapon>();
+        currentWeapon.gameObject.SetActive(true);
+
+        Debug.Log($"Switched to weapon: {currentWeapon.name}");
+
+        // Reset animation states
+        PlayerAnimationController.Instance.ResetAnimationBools();
+        // Set the animation bool for the current weapon
+        PlayerAnimationController.Instance.animator.SetBool(currentWeapon.name, true);
+    }
+
+
+
     private void OnDestroy()
     {
         // Unsubscribe to prevent memory leaks
         onShootSpeedChanged -= OnShootSpeedChanged;
         onShootProjectileChanged -= OnShootProjectile;
         onShootProjectileDamageChanged -= OnShootProjectileDamageChanged;
+        onShotFired -= OnShotFired;
+        Pickup.onPickupCollected -= HandlePickupCollected;
     }
 }

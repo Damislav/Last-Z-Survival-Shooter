@@ -9,6 +9,8 @@ TagManager:
   - Boost
   - Enemy
   - Pickup
+  - Rifle
+  - Pistol
   layers:
   - Default
   - TransparentFX

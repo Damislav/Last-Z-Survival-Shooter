@@ -6,8 +6,6 @@ public class PlayerController : MonoBehaviour
 {
     public static PlayerController Instance;
 
-    [SerializeField] private Animator animator;
-
     public static Action<float, float> onChangePlayerSpeed;
     public static Action<float, float, float> onBoostActivated;
 
@@ -33,6 +31,9 @@ public class PlayerController : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+
+
     }
 
     private void Start()
@@ -67,10 +68,10 @@ public class PlayerController : MonoBehaviour
         float horizontalInput = Input.GetAxis("Horizontal"); // A/D or Left/Right Arrow
         Vector3 targetPosition = transform.position + Vector3.right * horizontalInput * sideSpeed * Time.deltaTime;
         transform.position += new Vector3(horizontalInput, 0, 0) * movementSpeed * Time.deltaTime;
-
         transform.position = targetPosition;
+
         // Set animation parameter
-        animator.SetFloat("MoveX", horizontalInput);
+        PlayerAnimationController.Instance.animator.SetFloat("MoveX", horizontalInput);
     }
 
     private void ClampPosition()

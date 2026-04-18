@@ -354,6 +354,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1469802046971455470}
   - component: {fileID: 2249350621808602417}
+  - component: {fileID: -4842486893597796070}
   m_Layer: 0
   m_Name: Rifle
   m_TagString: Untagged
@@ -403,6 +404,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-4842486893597796070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6560879340846500420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79b01efbd03ad5f41a234bac775b9394, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6815358293416640250
 GameObject:
   m_ObjectHideFlags: 0
