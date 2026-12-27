@@ -72,3 +72,10 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+# Oversized PSD source archives (over GitHub 100 MB limit) - see Docs/ExcludedAssets.md
+/Assets/_Assets/CharacterModels/Player Model/Textures/AsunaHead/AsunaHeadPSDSourcefile.zip
+/Assets/_Assets/CharacterModels/Player Model/Textures/AsunaHead/AsunaHeadPSDSourcefile.zip.meta
+/Assets/_Assets/CharacterModels/Player Model/Textures/AsunaBody/AsunaBodyPSDSourcefile.zip
+/Assets/_Assets/CharacterModels/Player Model/Textures/AsunaBody/AsunaBodyPSDSourcefile.zip.meta
+/Assets/_Assets/CharacterModels/Player Model/Textures/CharacterStandardEquipment/CharacterStandardEquipmentPSDSourcefile.zip
+/Assets/_Assets/CharacterModels/Player Model/Textures/CharacterStandardEquipment/CharacterStandardEquipmentPSDSourcefile.zip.meta
