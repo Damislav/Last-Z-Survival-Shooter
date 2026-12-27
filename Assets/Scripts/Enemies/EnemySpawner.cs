@@ -11,8 +11,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private List<Enemy> enemyPrefabs; // Assign enemy prefabs in Unity Inspector
     [SerializeField] private float spawnInterval = 2f; // Time between spawns
 
-    private float leftEndLimit = -6f;
-    private float rightEndLimit = 7f;
+    private readonly float leftEndLimit = -6f;
+    private readonly float rightEndLimit = 7f;
 
     [SerializeField] private bool shouldSpawnEnemies; // Set to true to start spawning
     [SerializeField] private float spawnTimer = 0f;

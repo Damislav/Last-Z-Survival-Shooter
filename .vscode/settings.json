@@ -56,5 +56,9 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Last Z Survival Shooter.slnx"
+    "dotnet.defaultSolution": "Last Z Survival Shooter.slnx",
+    "dotrush.roslyn.projectOrSolutionFiles": [
+        "e:\\Unity Projects\\Last Z Survival Shooter\\Assembly-CSharp-Editor.csproj",
+        "e:\\Unity Projects\\Last Z Survival Shooter\\Assembly-CSharp.csproj"
+    ]
 }

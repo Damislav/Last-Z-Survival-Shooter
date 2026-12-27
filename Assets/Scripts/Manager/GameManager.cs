@@ -2,12 +2,15 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+
+
     [Header("Components")]
     [Space]
     [SerializeField] private BoostSpawner boostSpawner;
     [SerializeField] private EnemySpawner enemySpawner;
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private PlayerShooter playerShooter;
+    [SerializeField] private WorldScroller worldScroller;
 
     [Header("Game State")]
     [Space]
@@ -37,7 +40,7 @@ public class GameManager : MonoBehaviour
         // enemySpawner?.SpawnEnemy();
     }
 
-    private void GameOver()
+    public void GameOver()
     {
         isGameOver = true;
         Debug.Log("Game Over!");
@@ -46,8 +49,14 @@ public class GameManager : MonoBehaviour
         if (boostSpawner != null) boostSpawner.StopSpawnBoost();
         if (enemySpawner != null) enemySpawner.StopSpawnEnemy();
 
+        // Stop the world from scrolling (ground, enemies, boosts, pickups)
+        if (worldScroller != null) worldScroller.Stop();
+
         // Disable player shooting
         if (playerShooter != null) playerShooter.enabled = false;
+
+        // Handle player death
+        playerHealth.HandleDeath();
     }
 
 

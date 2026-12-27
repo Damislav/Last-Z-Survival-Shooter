@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private float movementSpeed;
+    [Tooltip("Extra speed on top of the world speed. 0 = moves with the world.")]
+    [SerializeField] private float extraSpeed;
 
     [SerializeField] private float enemyHealth;
     [SerializeField] private float maxEnemyHealth = 20f;
@@ -22,14 +23,18 @@ public class Enemy : MonoBehaviour
     {
         if (transform.position.z < -35f) // Adjust based on your game logic
         {
+            // Enemy has moved past the player, deactivate it
             Deactivate();
         }
+
+        // Move the enemy forward based on the world speed and extra speed
         EnemyMoveForward();
     }
 
     private void EnemyMoveForward()
     {
-        transform.position += Vector3.back * movementSpeed * Time.deltaTime;
+        // Move the enemy forward based on the world speed and extra speed
+        transform.position += Vector3.back * (WorldScroller.Speed + extraSpeed) * Time.deltaTime;
     }
 
     void OnTriggerEnter(Collider other)
@@ -51,7 +56,9 @@ public class Enemy : MonoBehaviour
             Deactivate();
         }
 
+        // Instantiate hit VFX at the enemy's position
         GameObject vfxGO = Instantiate(enemyHitVfx, transform.position, Quaternion.identity);
+        // Destroy the hit VFX after a short duration to avoid cluttering the scene
         Destroy(vfxGO, 2f);
 
     }
@@ -60,7 +67,6 @@ public class Enemy : MonoBehaviour
     private void OnDisable()
     {
         // Recycle the enemy when it is deactivated
-
         EnemySpawner.EnemySpawnerInstance?.RecycleEnemy(this); ;
 
     }

@@ -4,15 +4,23 @@ using UnityEngine;
 
 public class PlayerShooter : MonoBehaviour
 {
+
+    // Events for shooting speed changes
     public static Action<float, float> onShootSpeedChanged;
+    // Events for projectile changes
     public static Action<float, float> onShootProjectileChanged;
+    // Events for projectile damage changes
     public static Action<float, float> onShootProjectileDamageChanged;
+    // Event for shot fired
     public static Action onShotFired;
 
     [Header("Weapons")]
 
+    
     [SerializeField] private List<GameObject> weapons; // List of weapons
+    // Current weapon index
     [SerializeField] private int currentWeaponIndex = 0; // Index of the currently equipped weapon
+    // Current weapon component
     [SerializeField] private Weapon currentWeapon;
 
 
@@ -50,6 +58,7 @@ public class PlayerShooter : MonoBehaviour
 
     private void Start()
     {
+        // Set default values
         currentShotsPerSecond = defaultShotsPerSecond;
         currentProjectileDamage = defaultProjectileDamage;
         currentProjectileSpeed = defaultProjectileSpeed;
@@ -60,6 +69,7 @@ public class PlayerShooter : MonoBehaviour
         onShootProjectileDamageChanged += OnShootProjectileDamageChanged;
         onShotFired += OnShotFired;
 
+        // Subscribe to pickup events
         Pickup.onPickupCollected += HandlePickupCollected;
     }
 

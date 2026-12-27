@@ -2,9 +2,9 @@ using UnityEngine;
 using TMPro;
 
 
-public class HealthUI : MonoBehaviour
+public class PlayerHealthUI : MonoBehaviour
 {
-    [SerializeField] TextMeshPro text;
+    [SerializeField] TextMeshProUGUI text;
 
 
     public void UpdateText(float health)

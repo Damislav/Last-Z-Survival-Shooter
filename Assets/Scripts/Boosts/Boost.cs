@@ -1,16 +1,18 @@
 using System.Collections;
 using UnityEngine;
-
+using TMPro;
 
 public class Boost : MonoBehaviour
 {
-    
-    public enum BoostType {
-          None,
-          Speed,
-          Strength, }
 
-    
+    public enum BoostType
+    {
+        None,
+        Speed,
+        Strength,
+    }
+
+
     [SerializeField] private BoostType boostType; // ✅ Will appear in 
 
     [Header("Boost Player Stats")]
@@ -22,32 +24,32 @@ public class Boost : MonoBehaviour
 
     [Header("Boost own stats")]
     [Space]
-    [SerializeField] private float boostSpeed = 5f;
-    [SerializeField] private float boostHealth;
+    [SerializeField] private float BoostHealth;
     [SerializeField] private float maxBoostHealth = 20f;
     [SerializeField] private float boostDamage = 20f;
     [SerializeField] private float boostDuration;
 
+    [Tooltip("Added to the world speed. Negative = slower than the world.")]
+    [SerializeField] private float extraSpeed;
+
+    //Boots own UI
+    [Header("Boost UI")]
     [Space]
-    [SerializeField] HealthUI healthUI;
+    [SerializeField] TextMeshPro healthUI;
 
     [Header("VFX")]
     [SerializeField] private GameObject deathVFX;
     [SerializeField] private GameObject hitVFX;
 
-    void Awake()
-    {
-        healthUI = GetComponent<HealthUI>();
-    }
-
     private void Start()
     {
-        boostHealth = maxBoostHealth;
-        healthUI.UpdateText(boostHealth);
+        BoostHealth = maxBoostHealth;
+        healthUI.text = BoostHealth.ToString();
+
     }
 
     private void Update()
-    {       
+    {
 
         BoostLifeHealth();
         MoveForward();
@@ -55,14 +57,16 @@ public class Boost : MonoBehaviour
 
     private void MoveForward()
     {
-        transform.position += Vector3.back * boostSpeed * Time.deltaTime;
+        // World speed plus this boost's own extra speed
+        transform.position += Vector3.back * (WorldScroller.Speed + extraSpeed) * Time.deltaTime;
     }
 
+    // Method to handle the boost's health and destruction
     private void BoostLifeHealth()
     {
-        if (boostHealth <= 0)
+        if (BoostHealth <= 0)
         {
-            
+
             Destroy(this.gameObject);
             //#### instantiate death vfx // pooling later to implm
             Instantiate(deathVFX);
@@ -70,6 +74,7 @@ public class Boost : MonoBehaviour
     }
 
 
+    // Method to handle collision with the player
     void OnTriggerEnter(Collider other)
     {
         //this only happens if player enters boost
@@ -77,37 +82,25 @@ public class Boost : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log("Player has hit me");
-
-            // Get the PlayerHealth component
-            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
-
-            // Ensure the PlayerHealth component is found before applying damage
-            if (playerHealth != null)
-            {
-                Debug.Log($"Im taking damage");
-                playerHealth.DamagePlayer(boostDamage); // Apply the damage
-            }
-            else
-            {
-                Debug.LogWarning("PlayerHealth component not found on the player.");
-            }
+            PlayerHealth.Instance.DamagePlayer(boostDamage);
         }
     }
 
+    // Method to handle damage taken by the boost
     public void DamageBoost(float damage)
     {
         //damage myself
-        boostHealth -= damage;
+        BoostHealth -= damage;
 
         //update ui
-        healthUI.UpdateText(boostHealth);
+        UpdateBoostUI();
 
         //hit vfx
         GameObject vfxGO = Instantiate(hitVFX, transform.position, Quaternion.identity);
         Destroy(vfxGO, 1f);
 
-        //if boost health is less or equal to 0
-        if (boostHealth <= 0)
+        // Check if the boost's health has reached zero
+        if (BoostHealth <= 0)
         {
             //check what type of boost it is
             switch (boostType)
@@ -116,16 +109,17 @@ public class Boost : MonoBehaviour
                     SpeedBoost();
                     break;
 
+
                 case BoostType.Strength:
                     StrengthBoost();
                     break;
 
                 case BoostType.None:
                     Debug.Log($"Generic boost destroyed");
-                    healthUI.UpdateText(boostHealth);
+                    UpdateBoostUI();
                     Destroy(gameObject); // Destroy Boost if health reaches zero
-              
-                    GameObject deathVFXGo = Instantiate(deathVFX, transform.position, Quaternion.identity);    
+
+                    GameObject deathVFXGo = Instantiate(deathVFX, transform.position, Quaternion.identity);
                     Destroy(deathVFXGo, 1f);
 
                     break;
@@ -137,22 +131,28 @@ public class Boost : MonoBehaviour
     {
         Debug.Log($"Give me Speed boost");
 
+        // Invoke the event to change player speed, shoot speed, and shots per second
         PlayerController.onChangePlayerSpeed?.Invoke(boostPlayerSpeed, boostDuration);
         PlayerShooter.onShootSpeedChanged?.Invoke(boostPlayerShootSpeed, boostDuration);
         PlayerShooter.onShootProjectileChanged?.Invoke(boostPlayerShotsPerSecond, boostDuration);
 
-        healthUI.UpdateText(boostHealth);
+        // Update the UI to reflect the boost's health
+        UpdateBoostUI();
         Destroy(gameObject); // Destroy Boost if health reaches zero
     }
 
     public void StrengthBoost()
     {
         Debug.Log($"Give me strength boost");
+        // Invoke the event to change player shoot damage
         PlayerShooter.onShootProjectileDamageChanged?.Invoke(boostPlayerShootDamage, boostDuration);
-        healthUI.UpdateText(boostHealth);
+        UpdateBoostUI();
         Destroy(gameObject); // Destroy Boost if health reaches zero
     }
 
-
+    private void UpdateBoostUI()
+    {
+        healthUI.text = BoostHealth.ToString();
+    }
 
 }

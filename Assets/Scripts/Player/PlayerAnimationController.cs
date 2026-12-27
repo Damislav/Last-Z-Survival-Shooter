@@ -18,6 +18,10 @@ public class PlayerAnimationController : MonoBehaviour
         }
     }
 
+    void Start()
+    {
+        ResetAnimationBools();
+    }
 
     public void ResetAnimationBools()
     {

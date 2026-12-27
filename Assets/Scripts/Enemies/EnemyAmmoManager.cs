@@ -22,7 +22,6 @@ public class EnemyAmmoManager : MonoBehaviour
             return;
         }
         EnemyAmmoManagerInstance = this;
-
     }
 
     void Start()
